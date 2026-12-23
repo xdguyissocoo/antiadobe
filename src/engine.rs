@@ -114,4 +114,36 @@ impl CreativeEngine {
         };
         format!(r#"{{"tool": "{}", "mode": "normal"}}"#, tool).to_string()
     }
+
+    // Video timeline operations
+    pub fn seek_to(&mut self, position_ms: u64) -> String {
+        // Simulate seeking to position in video
+        let pos = if position_ms > 3600000 { 3600000 } else { position_ms };
+        self.settings.last_used_tool = "video".to_string();
+        self.save_settings();
+        format!(r#"{{"action": "seek", "position": {}"#, pos).to_string()
+    }
+
+    pub fn toggle_playpause(&mut self) -> String {
+        self.settings.last_used_tool = "video".to_string();
+        self.save_settings();
+        r#"{"action": "toggle_play"}"#.to_string()
+    }
+
+    pub fn set_volume(&mut self, volume: f32) -> String {
+        let v = if volume > 1.0 { 1.0 } else { volume.min(0.0) };
+        self.settings.last_used_tool = "video".to_string();
+        self.save_settings();
+        format!(r#"{{"action": "set_volume", "volume": {}"#, v).to_string()
+    }
+
+    pub fn add_cut(&mut self, start_ms: u64, end_ms: u64) -> String {
+        self.settings.last_used_tool = "video".to_string();
+        self.save_settings();
+        format!(r#"{{"action": "cut", "start": {}, "end": {}}}"#, start_ms, end_ms).to_string()
+    }
+
+    pub fn export_frame(&self, timestamp_ms: u64) -> String {
+        format!(r#"{{"action": "export_frame", "timestamp": {}"#, timestamp_ms).to_string()
+    }
 }
