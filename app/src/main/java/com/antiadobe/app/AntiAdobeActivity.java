@@ -1,128 +1,79 @@
 package com.antiadobe.app;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
 import android.os.Bundle;
-import android.util.AttributeSet;
-import android.view.MotionEvent;
+import android.widget.Toast;
+import android.app.Activity;
 import android.view.View;
-import androidx.appcompat.app.AppCompatActivity;
-import java.util.ArrayList;
-import java.util.List;
+import android.widget.Button;
 
-public class AntiAdobeActivity extends AppCompatActivity {
+public class AntiAdobeActivity extends Activity {
+
+    private static final String LIB_NAME = "antiadobe_core";
+
+    static {
+        System.loadLibrary(LIB_NAME);
+    }
+
+    // Native engine handle
+    private long nativeEngine;
+
+    // Native method declarations
+    private static native long nativeCreate(String dataDir);
+    private static native void nativeDestroy(long handle);
+    private static native String nativeGetSettings(long handle);
+    private static native void nativeUpdateSetting(long handle, String key, String value);
+    private static native void nativeResetSettings(long handle);
+    private static native String nativeResolveTool(long handle, String input);
+    private static native void nativeSetTool(long handle, String tool);
+    private static native String nativeGetCurrentTool(long handle);
+    private static native boolean nativeSaveCurrent(long handle);
+    private static native void nativeExportCurrent(long handle);
+    private static native void nativeSetBrushParams(long handle, float size, float opacity);
+    private static native void nativeUpdateVectorPath(long handle, String pathData);
+    private static native void nativeSetTextContent(long handle, String text);
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Initialize native engine
+        // Initialize native engine with app data directory
         String dataDir = getFilesDir().getAbsolutePath();
-        CreativeEngine engine = new CreativeEngine(dataDir);
-
-        // Get settings from native
-        String settings = engine.getSettings();
-        // TODO: Parse and apply settings
+        nativeEngine = nativeCreate(dataDir);
 
         // Handle button clicks
-        findViewById(R.id.btn_select).setOnClickListener(v -> onToolSelected("select"));
-        findViewById(R.id.btn_brush).setOnClickListener(v -> onToolSelected("brush"));
-        findViewById(R.id.btn_vector).setOnClickListener(v -> onToolSelected("vector"));
-        findViewById(R.id.btn_text).setOnClickListener(v -> onToolSelected("text"));
-        findViewById(R.id.btn_video).setOnClickListener(v -> onToolSelected("video"));
-        findViewById(R.id.btn_export).setOnClickListener(v -> onToolSelected("export"));
-        findViewById(R.id.btn_save).setOnClickListener(v -> engine.saveCurrent());
-        findViewById(R.id.btn_export_file).setOnClickListener(v -> engine.exportCurrent());
+        Button btnSelect = findViewById(R.id.btn_select);
+        Button btnBrush = findViewById(R.id.btn_brush);
+        Button btnVector = findViewById(R.id.btn_vector);
+        Button btnText = findViewById(R.id.btn_text);
+        Button btnVideo = findViewById(R.id.btn_video);
+        Button btnExport = findViewById(R.id.btn_export);
+        Button btnSave = findViewById(R.id.btn_save);
+        Button btnExportFile = findViewById(R.id.btn_export_file);
 
-        // Set up custom view for drawing
-        DrawingView drawingView = findViewById(R.id.drawing_view);
-        drawingView.setEngine(engine);
+        btnSelect.setOnClickListener(v -> onToolSelected("select"));
+        btnBrush.setOnClickListener(v -> onToolSelected("brush"));
+        btnVector.setOnClickListener(v -> onToolSelected("vector"));
+        btnText.setOnClickListener(v -> onToolSelected("text"));
+        btnVideo.setOnClickListener(v -> onToolSelected("video"));
+        btnExport.setOnClickListener(v -> onToolSelected("export"));
+        btnSave.setOnClickListener(v -> nativeSaveCurrent(nativeEngine));
+        btnExportFile.setOnClickListener(v -> nativeExportCurrent(nativeEngine));
+
+        // Set up status
+        Toast.makeText(this, "AntiAdobe Creative Suite v1.0", Toast.LENGTH_LONG).show();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (nativeEngine != 0) {
+            nativeDestroy(nativeEngine);
+            nativeEngine = 0;
+        }
     }
 
     private void onToolSelected(String tool) {
-        // TODO: Send tool selection to native engine
-    }
-
-    // Custom drawing view
-    public static class DrawingView extends View {
-        private Bitmap mBitmap;
-        private Canvas mCanvas;
-        private Paint mPaint;
-        private Path mPath;
-        private List<Path> mUndoStack;
-        private CreativeEngine mEngine;
-
-        public DrawingView(AntiAdobeActivity activity) {
-            super(activity);
-            init();
-        }
-
-        public DrawingView(android.content.Context context, AttributeSet attrs) {
-            super(context, attrs);
-            init();
-        }
-
-        public DrawingView(android.content.Context context) {
-            super(context);
-            init();
-        }
-
-        private void init() {
-            mPaint = new Paint();
-            mPaint.setAntiAlias(true);
-            mPaint.setDither(true);
-            mPaint.setColor(Color.BLACK);
-            mPaint.setStyle(Paint.Style.STROKE);
-            mPaint.setStrokeWidth(20f);
-            mPath = new Path();
-            mUndoStack = new ArrayList<>();
-        }
-
-        public void setEngine(CreativeEngine engine) {
-            mEngine = engine;
-        }
-
-        @Override
-        protected void onSizeChanged(int w, int h, int oldw, int oldh) {
-            super.onSizeChanged(w, h, oldw, oldh);
-            mBitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
-            mCanvas = new Canvas(mBitmap);
-            mCanvas.drawColor(Color.WHITE);
-        }
-
-        @Override
-        public boolean onTouchEvent(MotionEvent event) {
-            float x = event.getX();
-            float y = event.getY();
-
-            switch (event.getAction()) {
-                case MotionEvent.ACTION_DOWN:
-                    mPath.moveTo(x, y);
-                    break;
-                case MotionEvent.ACTION_MOVE:
-                    mPath.lineTo(x, y);
-                    break;
-                case MotionEvent.ACTION_UP:
-                    // Draw to canvas and add to undo stack
-                    mCanvas.drawPath(mPath, mPaint);
-                    mUndoStack.add((Path) mPath.clone());
-                    mPath.reset();
-                    invalidate();
-                    break;
-            }
-            return true;
-        }
-
-        @Override
-        protected void onDraw(Canvas canvas) {
-            super.onDraw(canvas);
-            canvas.drawBitmap(mBitmap, 0, 0, null);
-            canvas.drawPath(mPath, mPaint);
-        }
+        nativeSetTool(nativeEngine, tool);
     }
 }

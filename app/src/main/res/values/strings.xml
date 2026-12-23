@@ -1,12 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">AntiAdobe</string>
-    <string name="tool_select">Select</string>
-    <string name="tool_brush">Brush</string>
-    <string name="tool_vector">Vector</string>
-    <string name="tool_text">Text</string>
-    <string name="tool_video">Video</string>
-    <string name="tool_export">Export</string>
-    <string name="action_save">Save</string>
-    <string name="action_export">Export</string>
-    <string name="menu_about">About</string>
+</resources>

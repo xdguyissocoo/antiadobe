@@ -32,11 +32,11 @@ impl CreativeEngine {
     pub fn new(data_dir: &str) -> Self {
         let dir = PathBuf::from(data_dir);
         let settings = Self::read_json(&dir.join("settings.json"))
-            .and_then(|v| serde_json::from_value::<Settings>(v).ok())
+            .map(|s| serde_json::from_str::<Settings>(&s).unwrap_or_default())
             .unwrap_or_default();
         let history = if dir.join("history.json").exists() {
             Self::read_json(&dir.join("history.json"))
-                .and_then(|v| serde_json::from_value::<Vec<String>>(v).ok())
+                .map(|s| serde_json::from_str::<Vec<String>>(&s).unwrap_or_default())
                 .unwrap_or_default()
         } else {
             Vec::new()
@@ -53,10 +53,10 @@ impl CreativeEngine {
     }
 
     pub fn save_settings(&self) -> bool {
-        let dir = self.settings.last_used_tool.contains("image") then || PathBuf::from(".").join("image")) else { PathBuf::from(".") };
-        let _ = std::fs::create_dir_all(".");
+        let dir = std::env::temp_dir().join("antiadobe");
         if let Ok(s) = serde_json::to_string_pretty(&self.settings) {
-            let _ = std::fs::write("settings.json", &s);
+            let _ = std::fs::create_dir_all(&dir);
+            let _ = std::fs::write(&dir.join("settings.json"), &s);
             true
         } else {
             false
@@ -65,9 +65,18 @@ impl CreativeEngine {
 
     pub fn update_setting(&mut self, key: &str, value: &serde_json::Value) -> bool {
         let ok = match key {
-            "theme" => { self.settings.theme = value.as_str().unwrap_or("light").to_string(); true }
-            "grid_snap" => { self.settings.grid_snap = value.as_bool().unwrap_or(true); true }
-            "keyboard_shortcuts" => { self.settings.keyboard_shortcuts = value.as_bool().unwrap_or(true); true }
+            "theme" => {
+                self.settings.theme = value.as_str().unwrap_or("light").to_string();
+                true
+            }
+            "grid_snap" => {
+                self.settings.grid_snap = value.as_bool().unwrap_or(true);
+                true
+            }
+            "keyboard_shortcuts" => {
+                self.settings.keyboard_shortcuts = value.as_bool().unwrap_or(true);
+                true
+            }
             _ => false,
         };
         if ok {
@@ -76,13 +85,18 @@ impl CreativeEngine {
         ok
     }
 
+    pub fn reset_settings(&mut self) {
+        self.settings = Settings::default();
+        self.save_settings();
+    }
+
     pub fn resolve_tool(&self, input: &str) -> String {
         let q = input.trim();
         if q.is_empty() {
-            return json!({"tool": "select", "mode": "normal"}).to_string();
+            return r#"{"tool": "select", "mode": "normal"}"#.to_string();
         }
         if q.starts_with("rust://") {
-            return json!({"tool": q, "mode": "internal"}).to_string();
+            return format!(r#"{{"tool": "{}", "mode": "internal"}}"#, q).to_string();
         }
         // Tool selection based on input
         let tool = if q.contains("brush") || q.contains("paint") || q.contains("pixel") {
@@ -98,10 +112,6 @@ impl CreativeEngine {
         } else {
             "select"
         };
-        json!({"tool": tool, "mode": "normal"}).to_string()
+        format!(r#"{{"tool": "{}", "mode": "normal"}}"#, tool).to_string()
     }
-}
-
-fn json_value_to_str(v: &serde_json::Value) -> String {
-    serde_json::to_string(v).unwrap_or_else(|_| "{}".to_string())
 }

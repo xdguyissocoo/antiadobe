@@ -18,6 +18,7 @@ fn write_lock() -> RwLockWriteGuard<'static, ()> {
     ENGINE_LOCK.write().unwrap_or_else(|e| e.into_inner())
 }
 
+// Never unwind across the JNI boundary.
 fn catch<F, R>(f: F) -> R
 where
     F: FnOnce() -> R,
@@ -29,6 +30,8 @@ where
     }
 }
 
+/// Fast JNI string read: directly calls GetStringUTFChars/ReleaseStringUTFChars
+/// without the extra ExceptionCheck/GetObjectClass round-trips on every ad-block check.
 fn to_string(env: &mut JNIEnv, s: JString) -> String {
     if s.is_null() {
         return String::new();
@@ -149,13 +152,7 @@ pub extern "system" fn Java_com_antiadobe_app_Core_nativeResetSettings(
 ) {
     let _guard = write_lock();
     if let Some(e) = engine_mut(handle) {
-        catch(|| e.settings = serde_json::from_value(serde_json::json!({
-            "theme": "light",
-            "grid_snap": true,
-            "keyboard_shortcuts": true,
-            "last_used_tool": "select",
-            "version": "1.0.0"
-        })).unwrap_or_default());
+        catch(|| e.reset_settings());
     }
 }
 
@@ -183,7 +180,7 @@ fn engine_ref(handle: jlong) -> Option<&'static CreativeEngine> {
     unsafe { Some(&*(handle as *const CreativeEngine)) }
 }
 
-fn engine_mut(handle: jlong) -> Option<&'mut mut CreativeEngine> {
+fn engine_mut(handle: jlong) -> Option<&'static mut CreativeEngine> {
     if handle == 0 {
         return None;
     }
