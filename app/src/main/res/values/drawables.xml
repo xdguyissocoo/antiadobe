@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <drawable name="ic_launcher">@mipmap/ic_launcher</drawable>
+    <drawable name="ic_brush">@mipmap/ic_brush</drawable>
+    <drawable name="ic_vector">@mipmap/ic_vector</drawable>
+    <drawable name="ic_text">@mipmap/ic_text</drawable>
+    <drawable name="ic_video">@mipmap/ic_video</drawable>
+    <drawable name="ic_save">@mipmap/ic_save</drawable>
+    <drawable name="ic_export">@mipmap/ic_export</drawable>

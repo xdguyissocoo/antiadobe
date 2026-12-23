@@ -1,0 +1,9 @@
+/data/user/0/ai.antigem/files/home/projects/antiadobe/target/aarch64-linux-android/release/build/either/3e11d8db364ef031/out/either-3e11d8db364ef031.d: /data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/either-1.19.0/src/lib.rs /data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/either-1.19.0/src/iterator.rs /data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/either-1.19.0/src/into_either.rs
+
+/data/user/0/ai.antigem/files/home/projects/antiadobe/target/aarch64-linux-android/release/build/either/3e11d8db364ef031/out/libeither-3e11d8db364ef031.rlib: /data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/either-1.19.0/src/lib.rs /data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/either-1.19.0/src/iterator.rs /data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/either-1.19.0/src/into_either.rs
+
+/data/user/0/ai.antigem/files/home/projects/antiadobe/target/aarch64-linux-android/release/build/either/3e11d8db364ef031/out/libeither-3e11d8db364ef031.rmeta: /data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/either-1.19.0/src/lib.rs /data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/either-1.19.0/src/iterator.rs /data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/either-1.19.0/src/into_either.rs
+
+/data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/either-1.19.0/src/lib.rs:
+/data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/either-1.19.0/src/iterator.rs:
+/data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/either-1.19.0/src/into_either.rs:

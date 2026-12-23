@@ -1,0 +1,8 @@
+/data/user/0/ai.antigem/files/home/projects/antiadobe/target/release/build/paste/5e65916677117e71/out/paste-5e65916677117e71.d: /data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/paste-1.0.15/src/lib.rs /data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/paste-1.0.15/src/attr.rs /data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/paste-1.0.15/src/error.rs /data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/paste-1.0.15/src/segment.rs
+
+/data/user/0/ai.antigem/files/home/projects/antiadobe/target/release/build/paste/5e65916677117e71/out/libpaste-5e65916677117e71.so: /data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/paste-1.0.15/src/lib.rs /data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/paste-1.0.15/src/attr.rs /data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/paste-1.0.15/src/error.rs /data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/paste-1.0.15/src/segment.rs
+
+/data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/paste-1.0.15/src/lib.rs:
+/data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/paste-1.0.15/src/attr.rs:
+/data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/paste-1.0.15/src/error.rs:
+/data/user/0/ai.antigem/files/home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/paste-1.0.15/src/segment.rs:
